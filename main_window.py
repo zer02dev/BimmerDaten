@@ -65,6 +65,13 @@ except Exception:
     DOCS_AVAILABLE = False
 
 try:
+    from inpa_panel import InpaPanel
+    INPA_PANEL_AVAILABLE = True
+except Exception:
+    logging.getLogger("bimmerdaten.main_window").exception("Failed to import INPA panel")
+    INPA_PANEL_AVAILABLE = False
+
+try:
     import winsound
 except Exception:
     winsound = None
@@ -2603,6 +2610,14 @@ class MainWindow(QMainWindow):
 
         self.top_tabs.addTab(self.docs_panel, "📖 Docs")
 
+        if INPA_PANEL_AVAILABLE:
+            self.inpa_panel = InpaPanel(self._inpa_path, self)
+        else:
+            self.inpa_panel = QWidget()
+            inpa_layout = QVBoxLayout(self.inpa_panel)
+            inpa_layout.addWidget(QLabel("Failed to load the INPA tab."))
+        self.top_tabs.addTab(self.inpa_panel, "📋 INPA")
+
         if not self._inpa_path:
             self.models_panel.set_placeholder("INPA installation not found")
         else:
@@ -2971,6 +2986,8 @@ class MainWindow(QMainWindow):
         self._inpa_path = folder
         self._models_loaded_for_path = ""
         self._load_models_data(force_reload=True)
+        if INPA_PANEL_AVAILABLE and isinstance(self.inpa_panel, InpaPanel):
+            self.inpa_panel.set_inpa_path(folder)
 
     def _docs_roots(self) -> dict[str, str]:
         """Folders the Docs tab uses to show where files are on this PC."""

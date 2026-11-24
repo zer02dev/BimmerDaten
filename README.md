@@ -91,6 +91,7 @@ A built-in **📖 Docs** tab explains the BMW Standard Tools in plain English: w
 
 ### Other
 - INPA model parser with script-to-PRG file discovery
+- **📋 INPA menu editor** — edit the INPA loader menus in `CFGDAT` (plain text): the start-screen function keys (`INPA.INI`, shown as F2–F9 / Shift+F2… exactly like INPA) and each model's ECU list (`<MODEL>.ENG`) — rename labels, show/hide ECUs, move entries between keys. Every save makes a timestamped backup and a one-time pristine "default"; one click restores it
 - FA/SA decoder for `AT.000` and `fa.trc` files
 - **🔎 VIN decoder** (SA Options, *new in 1.3.0*) — decodes a VIN offline: manufacturer, type key looked up in your NCS Expert `*AT.000` files (model, body, engine, drive side, market, production period), check digit, model year and short VIN; uses the VIN read from the car (`SYSDATEN.TRC`) or one you type, and shows the vehicle order from `fa.trc` next to it
 - **New version check** *(new in 1.3.0)* — at startup BimmerDaten asks GitHub for the newest release and shows a bar with a download link (Help → *Check for new version…*; can be turned off)
@@ -251,6 +252,7 @@ BimmerDaten to narzędzie dla entuzjastów i techników pracujących z plikami d
 - Dekoder kodów FA/SA z plików `AT.000` i `fa.trc`
 - **Dekoder VIN** (SA Options, nowość w 1.3.0) — offline: producent, model, nadwozie, silnik i lata produkcji z kodu typu (z plików NCS Expert), cyfra kontrolna, rok modelowy i krótki VIN; bierze VIN odczytany z auta albo wpisany ręcznie
 - **Powiadomienie o nowej wersji (nowość w 1.3.0)** — przy starcie aplikacja sprawdza na GitHubie najnowsze wydanie (Help → *Check for new version…*, można wyłączyć)
+- **Edytor menu INPA (nowość w 1.4.0)** — edycja menu loadera INPA z folderu `CFGDAT`: ekran startowy (klawisze F2–F9 / Shift+F2…, tak jak w INPA) oraz lista sterowników dla każdego modelu (`<MODEL>.ENG`) — zmiana nazw, pokaż/ukryj sterownik, przenoszenie między klawiszami. Każdy zapis robi kopię, a „Restore default" przywraca stan sprzed pierwszej zmiany
 - Eksport raportów kodowania do PDF
 - **Pomocnik WinKFP (nowość w 1.1.0)** — sprawdzanie i naprawa instalacji WinKFP, wykrywanie zmian po aktualizacji SP-Daten, lista rodzin sterowników z pojazdami i silnikami, asystent „co wgrać” (numer HW / ZB → najnowszy ZB i gotowe ustawienia trybu Expert), przeglądarka SGDAT, wyjaśnienia błędów z logów i presety trybu Expert
 - **Zakładka Docs (nowość w 1.2.0)** — opis wszystkich programów BMW Standard Tools i ich plików (po angielsku), z wyszukiwarką i informacją, gdzie dane pliki są na Twoim komputerze
