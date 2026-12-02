@@ -3,7 +3,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue"/></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B-blue"/>
-  <img src="https://img.shields.io/badge/Version-1.3.0-green"/>
+  <img src="https://img.shields.io/badge/Version-1.4.0-green"/>
   <img src="https://img.shields.io/badge/Platform-Windows-lightgrey"/>
   <img src="https://img.shields.io/badge/BMW%20Standard%20Tools-required-orange"/>
 </p>
@@ -91,7 +91,7 @@ A built-in **📖 Docs** tab explains the BMW Standard Tools in plain English: w
 
 ### Other
 - INPA model parser with script-to-PRG file discovery
-- **📋 INPA menu editor** — edit the INPA loader menus in `CFGDAT` (plain text): the start-screen function keys (`INPA.INI`, shown as F2–F9 / Shift+F2… exactly like INPA) and each model's ECU list (`<MODEL>.ENG`) — rename labels, show/hide ECUs, move entries between keys. Every save makes a timestamped backup and a one-time pristine "default"; one click restores it
+- **📋 INPA menu editor** *(new in 1.4.0)* — edit the INPA loader menus in `CFGDAT` (plain text): the start-screen function keys (`INPA.INI`, shown as F2–F9 / Shift+F2… exactly like INPA) and each model's ECU list (`<MODEL>.ENG`) — rename labels, show/hide ECUs, move entries between keys. Every save makes a timestamped backup and a one-time pristine "default"; one click restores it
 - FA/SA decoder for `AT.000` and `fa.trc` files
 - **🔎 VIN decoder** (SA Options, *new in 1.3.0*) — decodes a VIN offline: manufacturer, type key looked up in your NCS Expert `*AT.000` files (model, body, engine, drive side, market, production period), check digit, model year and short VIN; uses the VIN read from the car (`SYSDATEN.TRC`) or one you type, and shows the vehicle order from `fa.trc` next to it
 - **New version check** *(new in 1.3.0)* — at startup BimmerDaten asks GitHub for the newest release and shows a bar with a download link (Help → *Check for new version…*; can be turned off)
