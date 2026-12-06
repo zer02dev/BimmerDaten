@@ -120,6 +120,18 @@ A built-in **📖 Docs** tab explains the BMW Standard Tools in plain English: w
 
 Go to the [**Releases**](https://github.com/zer02dev/BimmerDaten/releases) page and download the latest `.exe`. No Python, no dependencies — just run it.
 
+#### Windows SmartScreen warning
+
+The installer is not code-signed, so Windows may show **"Windows protected your PC"** when you run it. This happens with every new version of a program that few people have downloaded yet. It does not mean a virus was found. To install anyway, click **More info** → **Run anyway**.
+
+To check that the file is the one published here, compare its SHA256 hash with the `BimmerDaten-Setup.exe.sha256` file attached to the same release. In PowerShell, in the folder you downloaded it to:
+
+```powershell
+Get-FileHash .\BimmerDaten-Setup.exe -Algorithm SHA256
+```
+
+The `Hash` shown must be the same as the one in the `.sha256` file. If it is different, do not run the installer.
+
 ### Option 2 — Run from source
 
 ```bash
@@ -258,6 +270,16 @@ BimmerDaten to narzędzie dla entuzjastów i techników pracujących z plikami d
 - **Zakładka Docs (nowość w 1.2.0)** — opis wszystkich programów BMW Standard Tools i ich plików (po angielsku), z wyszukiwarką i informacją, gdzie dane pliki są na Twoim komputerze
 
 **Wymagania:** BMW Standard Tools (EDIABAS, NCS Expert, opcjonalnie WinKFP), Python 3.10+, opcjonalnie NCS Dummy dla tłumaczeń parametrów kodowania.
+
+**Ostrzeżenie SmartScreen:** instalator nie jest podpisany cyfrowo, więc Windows może pokazać komunikat **„System Windows ochronił ten komputer”**. Pojawia się on przy każdej nowej wersji programu, który pobrało jeszcze niewiele osób. Nie oznacza, że wykryto wirusa. Aby zainstalować, kliknij **Więcej informacji** → **Uruchom mimo to**.
+
+Aby sprawdzić, czy plik jest tym opublikowanym tutaj, porównaj jego skrót SHA256 z plikiem `BimmerDaten-Setup.exe.sha256` z tego samego wydania. W PowerShellu, w folderze z pobranym plikiem:
+
+```powershell
+Get-FileHash .\BimmerDaten-Setup.exe -Algorithm SHA256
+```
+
+Wyświetlony `Hash` musi być taki sam jak w pliku `.sha256`. Jeśli jest inny, nie uruchamiaj instalatora.
 
 Projekt jest open source na licencji GPL-3.0. Błędy i sugestie zgłaszaj przez GitHub Issues — każde zgłoszenie jest mile widziane.
 
