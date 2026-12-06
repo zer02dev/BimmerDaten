@@ -958,10 +958,10 @@ class HistoryCompareDialog(QDialog):
                 try:
                     pdfmetrics.registerFontFamily(
                         base_font_name,
-                        normalFont=base_font_name,
-                        boldFont=bold_font_name,
-                        italicFont=base_font_name,
-                        boldItalicFont=bold_font_name,
+                        normal=base_font_name,
+                        bold=bold_font_name,
+                        italic=base_font_name,
+                        boldItalic=bold_font_name,
                     )
                 except Exception:
                     logger.exception("Failed to register PDF font family")
