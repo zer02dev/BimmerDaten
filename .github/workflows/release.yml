@@ -1,8 +1,10 @@
 name: Release
 
-# Pushing a tag like v1.5.0 builds the installer and publishes a GitHub release.
-# A tag with a suffix (v1.5.0-beta1) is published as a pre-release, so the
-# in-app update check (releases/latest) does not offer it.
+# Pushing a tag like v1.5.0 builds the installer and creates a draft GitHub
+# release. Nobody sees it, and the in-app update check does not offer it,
+# until you press "Publish release" on the Releases page.
+# A tag with a suffix (v1.5.0-beta1) is marked as a pre-release, so even once
+# published the in-app update check (releases/latest) does not offer it.
 
 on:
   push:
@@ -48,12 +50,12 @@ jobs:
         shell: pwsh
         run: .\scripts\build-installer.ps1 -AppVersion $env:VERSION -Clean
 
-      - name: Publish release
+      - name: Create draft release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $flags = @("--title", "BimmerDaten $env:TAG", "--generate-notes")
+          $flags = @("--draft", "--title", "BimmerDaten $env:TAG", "--generate-notes")
           if ($env:VERSION -match '-') { $flags += "--prerelease" }
           gh release create $env:TAG `
             installer/output/BimmerDaten-Setup.exe `
