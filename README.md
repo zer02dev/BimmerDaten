@@ -228,7 +228,7 @@ Bug reports and feature requests are welcome via [GitHub Issues](../../issues).
 
 If you encounter any issue, please attach the log file from `%LOCALAPPDATA%\BimmerDaten\Logs\` to your report.
 
-Pull requests are not accepted at this time.
+Pull requests are welcome from everyone. Fork the repository, make your changes on a branch and open a pull request against `main`.
 
 ---
 

@@ -1,0 +1,61 @@
+name: Release
+
+# Pushing a tag like v1.5.0 builds the installer and publishes a GitHub release.
+# A tag with a suffix (v1.5.0-beta1) is published as a pre-release, so the
+# in-app update check (releases/latest) does not offer it.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-build.txt
+
+      - name: Check that the tag matches APP_VERSION
+        shell: pwsh
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          $match = Select-String -Path app_update.py -Pattern '^APP_VERSION = "([^"]+)"'
+          $appVersion = $match.Matches[0].Groups[1].Value
+          if ($appVersion -ne $version) {
+            throw "Tag $env:TAG does not match APP_VERSION $appVersion in app_update.py"
+          }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt -r requirements-build.txt
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build app and installer
+        shell: pwsh
+        run: .\scripts\build-installer.ps1 -AppVersion $env:VERSION -Clean
+
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $flags = @("--title", "BimmerDaten $env:TAG", "--generate-notes")
+          if ($env:VERSION -match '-') { $flags += "--prerelease" }
+          gh release create $env:TAG `
+            installer/output/BimmerDaten-Setup.exe `
+            installer/output/BimmerDaten-Setup.exe.sha256 `
+            @flags
