@@ -3,7 +3,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-blue"/></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B-blue"/>
-  <img src="https://img.shields.io/badge/Version-1.4.0-green"/>
+  <img src="https://img.shields.io/badge/Version-1.4.1-green"/>
   <img src="https://img.shields.io/badge/Platform-Windows-lightgrey"/>
   <img src="https://img.shields.io/badge/BMW%20Standard%20Tools-required-orange"/>
 </p>
